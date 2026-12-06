@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+        <div>
+        <h1>Hazir Ho</h1>
+        <p>Employee Attendance System</p>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+        </header>
+
+        <main>
+
+            <section class="welcome-section">
+                <h2 id="welcomeMessage">Welcome!</h2>
+                <p>Here's your personal attendance dashboard.</p>
+            </section>
+
+            <section class="profile-card">
+                <h3>Employee Profile</h3>
+
+                <div class="profile-details">
+                    <div>
+                        <span>Employee ID</span>
+                        <p id="employeeId">Loading...</p>
+                    </div>
+
+                    <div>
+                        <span>Full Name</span>
+                        <p id="employeeName">Loading...</p>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <p id="employeeEmail">Loading...</p>
+                    </div>
+
+                    <div>
+                        <span>Department</span>
+                        <p id="employeeDepartment">Loading...</p>
+                    </div>
+
+                    <div>
+                        <span>Phone Number</span>
+                        <p id="employeePhone">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-access">
+                <h3>Quick Access</h3>
+                <p>Manage your daily attendance and records.</p>
+
+                <a href="/attendance.html" class="access-card">
+                <h4>Mark Attendance</h4>
+                <p>Mark yourself Present or Absent.</p>
+                </a>
+
+                <a href="/attendance-history.html" class="access-card">
+                <h4>Attendance History</h4>
+                <p>View your previous attendance records.</p>
+                </a>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        async function loadEmployee() {
+
+            try {
+                const response = await fetch("/api/me");
+
+                if (!response.ok) {
+                    window.location.href = "/";
+                    return;
+                }
+
+                const employee = await response.json();
+
+                document.getElementById("welcomeMessage").textContent =
+                    "Welcome, " + employee.name + "!";
+
+                document.getElementById("employeeId").textContent =
+                    employee.employeeId;
+
+                document.getElementById("employeeName").textContent =
+                    employee.name;
+
+                document.getElementById("employeeEmail").textContent =
+                    employee.email;
+
+                document.getElementById("employeeDepartment").textContent =
+                    employee.department;
+
+                document.getElementById("employeePhone").textContent =
+                    employee.phone;
+
+            } catch (error) {
+                document.getElementById("welcomeMessage").textContent =
+                    "Unable to load employee details.";
+            }
+        }
+
+        loadEmployee();
+        async function logout() {
+            if (!confirm("Are you sure you want to logout?")) {
+            return;
+            }
+
+            try {
+            const csrfResponse = await fetch("/api/attendance/csrf");
+            const csrfToken = await csrfResponse.text();
+
+            const response = await fetch("/api/logout", {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": csrfToken
+            }
+            });
+
+                if (response.ok) {
+                window.location.href = "/";
+                } else {
+                alert("Unable to logout. Please try again.");
+                }
+
+                } catch (error) {
+                alert("Unable to connect to the server.");
+            }
+        }
+    </script>
+
+</body>
+</html>

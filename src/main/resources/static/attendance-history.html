@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Attendance History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Hazir Ho</h1>
+                <p>Employee Attendance System</p>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Attendance History</h2>
+            <p>View your previous attendance records.</p>
+        </section>
+
+        <section class="profile-card">
+
+            <h3>Your Attendance Records</h3>
+            <div style="margin-bottom: 20px;">
+                <label for="monthSelector">Select Month:</label>
+                <input type="month" id="monthSelector">
+            </div>
+
+            <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+            </div>
+
+            <div id="attendanceCalendar" class="calendar-grid">
+            Loading calendar...
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+        <a href="/dashboard.html">Back to Dashboard</a>
+
+    </div>
+
+    
+<script>
+    const monthSelector = document.getElementById("monthSelector");
+    const calendar = document.getElementById("attendanceCalendar");
+
+    const today = new Date();
+
+    const currentMonth =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0");
+
+    monthSelector.value = currentMonth;
+    monthSelector.max = currentMonth;
+
+    async function loadAttendanceHistory() {
+
+        calendar.innerHTML = "Loading calendar...";
+
+        try {
+            const response = await fetch(
+                "/api/attendance/monthly?month=" +
+                monthSelector.value
+            );
+
+            if (!response.ok) {
+                calendar.textContent = await response.text();
+                return;
+            }
+
+            const attendanceList = await response.json();
+
+            calendar.innerHTML = "";
+
+            if (attendanceList.length === 0) {
+                calendar.textContent = "No attendance records found.";
+                return;
+            }
+
+            // Find the first day of the selected month
+            const [year, month] = monthSelector.value.split("-").map(Number);
+
+            const firstDay = new Date(year, month - 1, 1).getDay();
+
+            // Add empty spaces before the first date
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement("div");
+                emptyCell.className = "calendar-empty";
+                calendar.appendChild(emptyCell);
+            }
+
+            // Add attendance dates to the calendar
+            attendanceList.forEach(record => {
+
+                const day = Number(record.date.split("-")[2]);
+
+                const dayCell = document.createElement("div");
+                dayCell.className = "calendar-day";
+
+                if (record.status === "Present") {
+                    dayCell.classList.add("present");
+                } else if (record.status === "Absent") {
+                    dayCell.classList.add("absent");
+                } else {
+                    dayCell.classList.add("not-marked");
+                }
+
+                const dayNumber = document.createElement("span");
+                dayNumber.className = "day-number";
+                dayNumber.textContent = day;
+
+                const dayStatus = document.createElement("span");
+                dayStatus.className = "day-status";
+                dayStatus.textContent = record.status;
+
+                dayCell.appendChild(dayNumber);
+                dayCell.appendChild(dayStatus);
+
+                calendar.appendChild(dayCell);
+            });
+
+        } catch (error) {
+            calendar.textContent =
+            "Unable to load attendance history.";
+        }
+        }
+
+        monthSelector.addEventListener("change", loadAttendanceHistory);
+        
+        loadAttendanceHistory();
+    </script>
+</body>
+</html>

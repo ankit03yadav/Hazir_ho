@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Mark Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Hazir Ho</h1>
+                <p>Employee Attendance System</p>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Mark Attendance</h2>
+            <p>Select a date and mark your attendance.</p>
+        </section>
+
+        <section class="profile-card">
+
+            <h3>Attendance Form</h3>
+
+            <form id="attendanceForm">
+
+                <label for="attendanceDate">Select Date</label>
+                <br><br>
+
+                <input type="date" id="attendanceDate" required>
+
+                <br><br>
+
+                <label for="status">Attendance Status</label>
+                <br><br>
+
+                <select id="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Submit Attendance</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+        <a href="/dashboard.html">Back to Dashboard</a>
+    </div>
+    <script>
+    const dateInput = document.getElementById("attendanceDate");
+
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.max = localDate;
+    dateInput.value = localDate;
+
+    document.getElementById("attendanceForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const date = dateInput.value;
+            const status = document.getElementById("status").value;
+            const message = document.getElementById("message");
+
+            try {
+                const csrfResponse = await fetch("/api/attendance/csrf");
+                const csrfToken = await csrfResponse.text();
+
+                const response = await fetch("/api/attendance/mark", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": csrfToken
+                    },
+                    body: JSON.stringify({
+                        date: date,
+                        status: status
+                    })
+                });
+
+                const result = await response.text();
+
+                message.textContent = result;
+
+                if (response.ok) {
+                    document.getElementById("attendanceForm").reset();
+                }
+
+            } catch (error) {
+                message.textContent = "Unable to connect to the server.";
+            }
+        });
+    </script>
+</body>
+</html>

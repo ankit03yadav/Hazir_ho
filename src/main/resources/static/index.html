@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Employee Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1>Hazir Ho</h1>
+    <p class="tagline">Employee Attendance System</p>
+
+    
+<div class="welcome-section">
+    <h2>Welcome Back!</h2>
+    <p>Login to your employee account</p>
+</div>
+
+<div class="login-container">
+
+    <form id="loginForm" class="login-form">
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p class="auth-switch">
+        Don't have an account? <a href="/register.html">Sign Up</a>
+    </p>
+
+    <p id="message"></p>
+
+</div>
+</div>
+
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("message");
+
+        const formData = new URLSearchParams();
+        formData.append("email", email);
+        formData.append("password", password);
+
+        try {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData
+            });
+
+            const result = await response.text();
+
+            if (response.ok) {
+                message.textContent = "Login successful! Redirecting...";
+                window.location.href = "/dashboard.html";
+            } else {
+                message.textContent = result;
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to connect to the server.";
+        }
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-container">
+
+        <div class="auth-brand">
+            <h1>Hazir Ho</h1>
+            <p>Employee Attendance System</p>
+        </div>
+
+        <section class="welcome-section">
+            <h2>Create Your Account</h2>
+            <p>Register to start managing your attendance.</p>
+        </section>
+
+        <section class="profile-card">
+            <h3>Employee Registration</h3>
+
+            
+            <form id="registerForm" class="auth-form">
+
+                <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <button type="submit" class="auth-button">Create Account</button>
+
+            </form>
+
+            <p id="message" class="auth-message"></p>
+
+            <p class="auth-switch">
+            Already have an account? <a href="/">Login</a>
+            </p>
+
+        </section>
+
+    </div>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const department = document.getElementById("department").value;
+        const phone = document.getElementById("phone").value;
+
+        const message = document.getElementById("message");
+
+        const employeeData = {
+            name: name,
+            email: email,
+            password: password,
+            department: department,
+            phone: phone
+        };
+
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(employeeData)
+                });
+
+            
+             const result = await response.text();
+
+            message.textContent = result;
+
+            if (response.ok) {
+
+                const loginData = new URLSearchParams();
+                loginData.append("email", email);
+                loginData.append("password", password);
+
+                const loginResponse = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: loginData
+                });
+
+                if (loginResponse.ok) {
+                    message.textContent = "Registration successful! Redirecting...";
+                    window.location.href = "/dashboard.html";
+                } else {
+                    message.textContent = "Account created! Please log in manually.";
+                    }
+            }
+
+
+            }   catch (error) {
+            message.textContent = "Unable to connect to the server.";
+            }
+
+    });
+</script>
+
+</body>
+</html>
