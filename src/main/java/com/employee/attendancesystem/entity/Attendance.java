@@ -23,7 +23,8 @@ public class Attendance {
     @Column(name = "status", nullable = false, length = 10)
     private String status;
 
-    @Column(name = "marked_at", insertable = false, updatable = false)
+    @Column(name = "marked_at", insertable = false, updatable = false,
+            columnDefinition = "timestamp default current_timestamp")
     private LocalDateTime markedAt;
 
     public Long getAttendanceId() {
