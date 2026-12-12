@@ -132,14 +132,16 @@ a:hover {
 
 .brand-name {
     font-family: var(--font-head);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.3px;
-    line-height: 1.1;
+    line-height: 1.2;
 }
 
 .brand-tag {
+    margin-top: 4px;
     font-size: 12px;
+    letter-spacing: 0.2px;
     color: var(--muted);
 }
 
@@ -210,22 +212,23 @@ a:hover {
 }
 
 .main {
-    padding: 30px 36px;
+    padding: 40px 48px;
     min-width: 0;
 }
 
 .page-head {
-    margin-bottom: 22px;
+    margin-bottom: 34px;
 }
 
 .page-head h1 {
-    font-size: 27px;
+    font-size: 29px;
     font-weight: 700;
     letter-spacing: -0.5px;
 }
 
 .page-head p {
-    margin-top: 4px;
+    margin-top: 10px;
+    font-size: 16px;
     color: var(--muted);
 }
 
@@ -234,20 +237,20 @@ a:hover {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 22px 24px;
+    padding: 30px 34px;
     box-shadow: var(--shadow);
 }
 
 .card-title {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
-    margin-bottom: 16px;
+    margin-bottom: 26px;
 }
 
 .dash-grid {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 20px;
+    gap: 28px;
 }
 
 .span-all {
@@ -257,7 +260,7 @@ a:hover {
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 20px;
+    gap: 34px 28px;
 }
 
 .field-label {
@@ -270,7 +273,7 @@ a:hover {
 }
 
 .field-value {
-    margin-top: 4px;
+    margin-top: 10px;
     font-size: 15px;
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -283,7 +286,7 @@ a:hover {
 .contact-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 24px;
 }
 
 .contact-item {
@@ -302,14 +305,15 @@ a:hover {
 .action-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 28px;
 }
 
 .action-card {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 26px 26px;
+    gap: 22px;
+    min-height: 150px;
+    padding: 34px 34px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -348,7 +352,7 @@ a:hover {
 }
 
 .action-card p {
-    margin-top: 2px;
+    margin-top: 6px;
     font-size: 14px;
     color: var(--muted);
 }
@@ -757,24 +761,37 @@ select:focus {
 /* Small laptops: keep the dashboard on one screen */
 @media (max-height: 780px) and (min-width: 861px) {
     .main {
-        padding: 22px 32px;
+        padding: 24px 32px;
     }
 
     .page-head {
-        margin-bottom: 16px;
+        margin-bottom: 18px;
     }
 
     .card {
-        padding: 18px 22px;
+        padding: 20px 24px;
+    }
+
+    .card-title {
+        margin-bottom: 16px;
+    }
+
+    .profile-grid {
+        gap: 20px 24px;
+    }
+
+    .contact-list {
+        gap: 16px;
     }
 
     .action-card {
+        min-height: 0;
         padding: 20px 24px;
     }
 
     .dash-grid,
     .action-grid {
-        gap: 16px;
+        gap: 18px;
     }
 
     .calendar-empty,
@@ -832,7 +849,12 @@ select:focus {
     }
 
     .main {
-        padding: 22px 16px;
+        padding: 24px 16px;
+    }
+
+    .dash-grid,
+    .action-grid {
+        gap: 20px;
     }
 
     .dash-grid {
@@ -872,11 +894,20 @@ select:focus {
     }
 
     .page-head h1 {
-        font-size: 23px;
+        font-size: 24px;
     }
 
     .card {
-        padding: 18px;
+        padding: 20px;
+    }
+
+    .profile-grid {
+        gap: 22px 20px;
+    }
+
+    .action-card {
+        min-height: 0;
+        padding: 22px;
     }
 
     .calendar-weekdays,
