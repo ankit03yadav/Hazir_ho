@@ -7,11 +7,13 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7fc;
+    background: #f5f6f8;
+    color: #1f2937;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 /* Main Container */
 .main-container {
@@ -25,7 +27,9 @@ body {
 }
 /* Login Card */
 .login-container {
-    background-color: white;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     width: 380px;
     padding: 35px;
     border-radius: 12px;
@@ -118,10 +122,11 @@ button:hover {
 /* ===== DASHBOARD DESIGN ===== */
 
 .dashboard-page {
-    background-color: #f4f7fc;
-    font-family: Arial, sans-serif;
+    background: #f4f7fc;
     color: #1e293b;
+    font-family: Arial, sans-serif;
     margin: 0;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .dashboard-container {
@@ -173,6 +178,7 @@ button:hover {
     border-radius: 14px;
     margin-bottom: 25px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .profile-card h3,
@@ -744,7 +750,8 @@ a.access-card h4 {
     box-sizing: border-box;
     margin: 18px 0 0;
     padding: 28px 35px;
-    background: white;
+    background: var(--card-bg);
+    color: var(--text-color);
     border-radius: 14px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
@@ -929,7 +936,8 @@ a.access-card h4 {
 
 /* Attendance logo icon */
 .main-container > h1::before,
-.auth-brand h1::before {
+.auth-brand h1::before,
+.dashboard-header h1::before {
     content: "✓";
     display: inline-block;
     width: 40px;
@@ -942,6 +950,8 @@ a.access-card h4 {
     border-radius: 50%;
     margin-right: 12px;
     vertical-align: middle;
+    position: relative;
+    top: -3px;
 }
 
 /* Inner form cards */
@@ -977,4 +987,44 @@ a.access-card h4 {
     min-width: 0;
     overflow-wrap: anywhere;
     box-sizing: border-box;
+}
+
+
+.welcome-section h2,
+.profile-card h3,
+.quick-access h3 {
+    color: var(--text-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--secondary-text);
+}
+
+
+#attendanceTable td {
+    color: var(--secondary-text);
+    border-color: var(--border-color);
+}
+
+#attendanceTable tbody tr:hover {
+    background-color: var(--soft-card-bg);
+}
+
+
+.theme-toggle:hover {
+    background: var(--border-color);
+}
+
+.login-heading h2,
+.dashboard-container:has(.auth-brand) .welcome-section h2,
+.profile-card:has(.auth-form) h3,
+.form-group label {
+    color: var(--text-color);
+}
+
+.login-heading p,
+.dashboard-container:has(.auth-brand) .welcome-section p,
+.auth-switch {
+    color: var(--secondary-text);
 }
