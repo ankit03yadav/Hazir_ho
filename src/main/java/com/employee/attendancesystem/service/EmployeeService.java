@@ -31,47 +31,45 @@ public class EmployeeService implements UserDetailsService {
         return employeeRepository.findByEmail(email);
     }
 
-    // REGISTER EMPLOYEE
+        // REGISTER EMPLOYEE
     public Employee registerEmployee(Employee employee) {
 
-        // Clean up spaces (the password is never trimmed)
         String name = clean(employee.getName());
         String email = clean(employee.getEmail());
         String department = clean(employee.getDepartment());
         String phone = clean(employee.getPhone());
+        String password = employee.getPassword();
 
-        // Check required fields and the database column limits
-        if (name.isEmpty() || name.length() > 100) {
+        if (name.isEmpty() || email.isEmpty()
+                || department.isEmpty() || phone.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Name is required (maximum 100 characters).");
+                    "Please fill in all the fields.");
         }
 
-        if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
-                || email.length() > 100) {
+        if (name.length() > 100 || email.length() > 100
+                || department.length() > 50) {
+            throw new IllegalArgumentException(
+                    "One of the fields is too long.");
+        }
+
+        if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
             throw new IllegalArgumentException(
                     "Please enter a valid email address.");
         }
 
-        if (department.isEmpty() || department.length() > 50) {
+        if (!phone.matches("^[0-9+\\- ]{7,15}$")) {
             throw new IllegalArgumentException(
-                    "Department is required (maximum 50 characters).");
+                    "Phone number must be 7 to 15 digits.");
         }
 
-        if (!phone.matches("^\\+?[0-9]{10,14}$")) {
-            throw new IllegalArgumentException(
-                    "Please enter a valid phone number (10 to 14 digits).");
-        }
-
-        if (employee.getPassword() == null ||
-                employee.getPassword().length() < 8) {
-
+        if (password == null || password.length() < 8) {
             throw new IllegalArgumentException(
                     "Password must contain at least 8 characters.");
         }
 
-        if (employee.getPassword().length() > 72) {
+        if (password.length() > 64) {
             throw new IllegalArgumentException(
-                    "Password must not exceed 72 characters.");
+                    "Password must not be longer than 64 characters.");
         }
 
         if (employeeRepository.findByEmail(email).isPresent()) {
@@ -83,14 +81,12 @@ public class EmployeeService implements UserDetailsService {
         employee.setEmail(email);
         employee.setDepartment(department);
         employee.setPhone(phone);
-
-        employee.setPassword(
-                passwordEncoder.encode(employee.getPassword()));
+        employee.setPassword(passwordEncoder.encode(password));
 
         return employeeRepository.save(employee);
     }
 
-    // Removes spaces at both ends; null becomes empty text
+        // REMOVE EXTRA SPACES (and treat missing values as empty)
     private String clean(String value) {
         return value == null ? "" : value.trim();
     }
