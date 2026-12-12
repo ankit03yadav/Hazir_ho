@@ -8,83 +8,105 @@
 </head>
 <body>
 
-<div class="main-container">
+    <div class="auth-shell">
 
-    <h1>Hazir Ho</h1>
-    <p class="tagline">Employee Attendance System</p>
+        <!-- ===== BRAND PANEL ===== -->
+        <aside class="auth-side">
 
-    
-<div class="welcome-section">
-    <h2>Welcome Back!</h2>
-    <p>Login to your employee account</p>
-</div>
+            <div class="brand">
+                <svg class="brand-logo on-dark" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect class="logo-bg" width="40" height="40" rx="11"/>
+                    <path class="logo-check" d="M12 21l6 6 11-13" stroke-width="4"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <div class="brand-name">Hazir Ho</div>
+                    <div class="brand-tag">Employee Attendance</div>
+                </div>
+            </div>
 
-<div class="login-container">
+            <div class="auth-pitch">
+                <h2>Mark your attendance in seconds.</h2>
+                <p>Your personal attendance record, always up to date and only visible to you.</p>
+            </div>
 
-    <form id="loginForm" class="login-form">
+        </aside>
 
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email"
-                   placeholder="Enter your email" required>
-        </div>
+        <!-- ===== LOGIN FORM ===== -->
+        <main class="auth-main">
+            <div class="auth-box">
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password"
-                   placeholder="Enter your password" required>
-        </div>
+                <h1>Welcome back</h1>
+                <p>Log in to your employee account.</p>
 
-        <button type="submit">Login</button>
+                <form id="loginForm" class="form-stack">
 
-    </form>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" autocomplete="email"
+                               placeholder="name@company.com" required>
+                    </div>
 
-    <p class="auth-switch">
-        Don't have an account? <a href="/register.html">Sign Up</a>
-    </p>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" autocomplete="current-password"
+                               placeholder="Enter your password" required>
+                    </div>
 
-    <p id="message"></p>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
 
-</div>
-</div>
+                </form>
 
+                <p id="message" class="message"></p>
 
-<script>
-    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+                <p class="auth-switch">
+                    Don't have an account? <a href="/register.html">Sign Up</a>
+                </p>
 
-        event.preventDefault();
+            </div>
+        </main>
 
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
-        const message = document.getElementById("message");
+    </div>
 
-        const formData = new URLSearchParams();
-        formData.append("email", email);
-        formData.append("password", password);
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
 
-        try {
-            const response = await fetch("/api/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: formData
-            });
+            event.preventDefault();
 
-            const result = await response.text();
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
 
-            if (response.ok) {
-                message.textContent = "Login successful! Redirecting...";
-                window.location.href = "/dashboard.html";
-            } else {
-                message.textContent = result;
+            const formData = new URLSearchParams();
+            formData.append("email", email);
+            formData.append("password", password);
+
+            try {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData
+                });
+
+                const result = await response.text();
+
+                if (response.ok) {
+                    message.className = "message success";
+                    message.textContent = "Login successful! Redirecting...";
+                    window.location.href = "/dashboard.html";
+                } else {
+                    message.className = "message error";
+                    message.textContent = result;
+                }
+
+            } catch (error) {
+                message.className = "message error";
+                message.textContent = "Unable to connect to the server.";
             }
 
-        } catch (error) {
-            message.textContent = "Unable to connect to the server.";
-        }
-
-    });
-</script>
+        });
+    </script>
 </body>
 </html>

@@ -11,21 +11,8 @@
 	<groupId>com.employee</groupId>
 	<artifactId>attendance-system</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+		<name>Hazir Ho</name>
+	<description>Employee Personal Attendance System</description>
 	<properties>
 		<java.version>27</java.version>
 	</properties>
