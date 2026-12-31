@@ -97,7 +97,11 @@
             const password = document.getElementById("password").value;
             const department = document.getElementById("department").value;
             const phone = document.getElementById("phone").value;
+            const button = event.target.querySelector("button");
+            button.disabled = true;
+            document.getElementById("message").textContent = "Creating your account...";
 
+            
             const message = document.getElementById("message");
 
             const employeeData = {
@@ -144,9 +148,11 @@
                     }
                 }
 
-            } catch (error) {
+                        } catch (error) {
                 message.className = "message error";
                 message.textContent = "Unable to connect to the server.";
+            } finally {
+                button.disabled = false;
             }
 
         });
